@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Customer Support Assistant</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Support inbox">
+        <div class="brand-row">
+          <div class="brand-mark">A</div>
+          <div>
+            <h1>AssistDesk AI</h1>
+            <p>Customer support console</p>
+          </div>
+        </div>
+
+        <div class="metric-grid" aria-label="Support metrics">
+          <div class="metric">
+            <span>Open</span>
+            <strong id="openCount">18</strong>
+          </div>
+          <div class="metric">
+            <span>SLA risk</span>
+            <strong id="slaCount">3</strong>
+          </div>
+        </div>
+
+        <label class="search-wrap">
+          <span class="sr-only">Search conversations</span>
+          <input id="ticketSearch" type="search" placeholder="Search tickets" />
+        </label>
+
+        <nav id="ticketList" class="ticket-list" aria-label="Tickets"></nav>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar" aria-label="Selected ticket overview">
+          <div>
+            <p class="eyebrow">Live support</p>
+            <h2 id="ticketTitle">Loading ticket</h2>
+          </div>
+          <div class="status-cluster">
+            <span id="priorityBadge" class="badge">Priority</span>
+            <span id="sentimentBadge" class="badge">Sentiment</span>
+            <button id="resolveButton" class="button secondary" type="button">Resolve</button>
+          </div>
+        </section>
+
+        <section class="conversation-panel" aria-label="Conversation">
+          <div id="conversation" class="conversation"></div>
+          <form id="replyForm" class="reply-box">
+            <label for="agentReply">Agent reply</label>
+            <textarea id="agentReply" rows="4" placeholder="Draft a reply or ask the assistant for one"></textarea>
+            <div class="reply-actions">
+              <button class="button secondary" id="draftButton" type="button">Draft reply</button>
+              <button class="button secondary" id="toneButton" type="button">Warm tone</button>
+              <button class="button primary" type="submit">Send reply</button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <aside class="assistant-panel" aria-label="AI assistant">
+        <section class="assistant-section">
+          <div class="section-heading">
+            <h3>AI Summary</h3>
+            <button id="refreshSummary" class="icon-button" type="button" aria-label="Refresh summary">↻</button>
+          </div>
+          <p id="summaryText" class="summary-text"></p>
+        </section>
+
+        <section class="assistant-section">
+          <h3>Recommended Actions</h3>
+          <div id="actionList" class="action-list"></div>
+        </section>
+
+        <section class="assistant-section">
+          <h3>Knowledge Matches</h3>
+          <div id="knowledgeList" class="knowledge-list"></div>
+        </section>
+
+        <section class="assistant-section">
+          <h3>Ask Assistant</h3>
+          <form id="assistantForm" class="assistant-form">
+            <input id="assistantQuestion" type="text" placeholder="Ask about refunds, shipping, plans..." />
+            <button class="button primary" type="submit">Ask</button>
+          </form>
+          <div id="assistantAnswer" class="assistant-answer"></div>
+        </section>
+      </aside>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
